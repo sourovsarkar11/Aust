@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a31">
+<title>AUST Architecture | Smart Routine Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-copy"><b>AUST</b><small>ARCHITECTURE</small></div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+    </div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="side-link active" data-tab="overview"><span class="nav-icon">⌂</span><span>Overview</span><kbd>01</kbd></button>
+      <button class="side-link" data-tab="weekly"><span class="nav-icon">▦</span><span>Weekly Calendar</span><kbd>02</kbd></button>
+      <button class="side-link" data-tab="details"><span class="nav-icon">☷</span><span>Class Details</span><kbd>03</kbd></button>
+      <button class="side-link" data-tab="subjects"><span class="nav-icon">◈</span><span>Subjects &amp; Teachers</span><kbd>04</kbd></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="semester-card">
+        <div class="semester-icon">✦</div>
+        <div><b>Spring 2026</b><small>1st Year · 2nd Semester</small><small>Section B</small></div>
+      </div>
+      <div class="sidebar-footer"><span class="online-dot"></span> Routine data available offline</div>
+      <div class="sidebar-university">AHSANULLAH UNIVERSITY OF SCIENCE &amp; TECHNOLOGY</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Academic workspace <span>/</span> <b id="crumbTab">Overview</b></div>
+      </div>
+      <div class="topbar-right">
+        <div class="bd-clock"><span class="clock-dot"></span><span id="bdClock">Bangladesh time</span></div>
+        <button class="icon-btn" id="notificationBtn" title="Enable class reminders" aria-label="Enable notifications">♧<i id="notificationDot"></i></button>
+        <button class="btn-quiet" id="printBtn">⎙ <span>Print</span></button>
+        <button class="btn-primary" id="addBtn">＋ <span>Add class</span></button>
+        <div class="avatar">B</div>
+      </div>
+    </header>
+
+    <section class="page-intro">
+      <div>
+        <div class="eyebrow">AHSANULLAH UNIVERSITY OF SCIENCE &amp; TECHNOLOGY</div>
+        <h1 id="pageGreeting">Good day, <em>Architect.</em></h1>
+        <p class="intro-sub">Your academic routine, organized in one place. <span id="todayDate"></span></p>
+      </div>
+      <div class="term-chip"><span class="term-chip-mark">A</span><div><b>SPRING 2026</b><small>ARCHITECTURE · SECTION B</small></div></div>
+    </section>
+
+    <section class="view active" id="view-overview">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="pulse"></span> SMART ROUTINE ASSISTANT</div>
+          <h2>Make every class<br><em>count.</em></h2>
+          <p>Know what’s happening now, what’s next, and how much time you have in between.</p>
+          <button class="hero-link" data-jump="weekly">Explore weekly calendar <span>↗</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-calendar"><div class="hc-top"><span></span><span></span><span></span></div><div class="hc-title">YOUR WEEK</div><div class="hc-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="floating-check">✓</div><div class="floating-clock">◷</div>
+        </div>
+        <div class="hero-side-note"><b>13</b><span>scheduled<br>class sessions</span></div>
+      </div>
+
+      <div class="section-heading"><div><div class="eyebrow">YOUR DAY AT A GLANCE</div><h2>Today’s overview</h2></div><span class="live-date" id="overviewDay">—</span></div>
+      <div class="status-grid">
+        <article class="status-card live-card">
+          <div class="card-topline"><span class="card-label">LIVE CLASS STATUS</span><span class="status-badge" id="liveBadge"><i></i> CHECKING</span></div>
+          <div class="live-content"><div class="live-symbol" id="liveSymbol">◷</div><div class="live-main"><h3 id="liveTitle">Checking your schedule…</h3><p id="liveDescription">Using Bangladesh local time</p></div></div>
+          <div class="live-foot"><span id="liveMeta">Today’s timetable</span><button class="inline-link" data-jump="weekly">View routine ↗</button></div>
+        </article>
+        <article class="status-card countdown-card">
+          <div class="card-topline"><span class="card-label">NEXT CLASS COUNTDOWN</span><span class="countdown-icon">◴</span></div>
+          <h3 id="nextSubject">Finding next class…</h3>
+          <p class="muted" id="nextMeta">Your next scheduled session</p>
+          <div class="countdown-value" id="countdownValue">--:--:--</div>
+          <div class="countdown-foot"><span id="nextRoom">Room —</span><span id="nextDay">—</span></div>
+        </article>
+        <article class="status-card free-card">
+          <div class="card-topline"><span class="card-label">FREE TIME DETECTOR</span><span class="free-icon">✧</span></div>
+          <h3 id="freeTitle">Calculating free time…</h3>
+          <p class="muted" id="freeDescription">Your available study window</p>
+          <div class="free-progress"><span id="freeProgress"></span></div>
+          <div class="free-foot"><span id="freeTotal">Today’s free time</span><b id="freeUntil">—</b></div>
+        </article>
+      </div>
+
+      <div class="dashboard-columns">
+        <div class="panel today-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR SCHEDULE</div><h3>Today’s classes</h3></div><button class="panel-link" data-jump="weekly">Full calendar ↗</button></div>
+          <div id="todayAgenda" class="today-agenda"></div>
+        </div>
+        <div class="panel assistant-panel">
+          <div class="panel-heading"><div><div class="eyebrow">ASK YOUR ROUTINE</div><h3>Routine assistant <span class="ai-tag">SMART</span></h3></div><span class="assistant-orb">✦</span></div>
+          <p class="assistant-hint">Ask in বাংলা or English. I can find classes, teachers, rooms, free time and your next session.</p>
+          <div class="quick-prompts">
+            <button data-question="আজকে আমার কয়টা ক্লাস?">আজকের ক্লাস?</button>
+            <button data-question="When is my next class?">Next class?</button>
+            <button data-question="Who teaches Math?">Math teacher?</button>
+            <button data-question="আমি কখন ফ্রি?">Free time?</button>
+          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-message bot"><span class="chat-avatar">✦</span><p>হ্যালো! তোমার রুটিন সম্পর্কে যেকোনো প্রশ্ন করো।<br><small>Hello! Ask me anything about your routine.</small></p></div></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask about your routine… / রুটিন সম্পর্কে প্রশ্ন করো"><button type="submit" aria-label="Send question">↑</button></form>
+          <div class="local-note"><span>●</span> Instant answers from your saved routine · No external AI connection</div>
+        </div>
+      </div>
+
+      <div class="dashboard-columns lower-columns">
+        <div class="panel conflict-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SCHEDULE HEALTH</div><h3>Class conflict detection</h3></div><span class="shield-icon">◇</span></div>
+          <div class="conflict-summary"><div class="conflict-number" id="conflictNumber">0</div><div><b id="conflictTitle">No conflicts detected</b><small id="conflictDescription">Your class times do not overlap.</small></div><span class="safe-check">✓</span></div>
+          <div id="conflictList" class="conflict-list"></div>
+        </div>
+        <div class="panel tasks-panel">
+          <div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h3>Study tasks &amp; reminders</h3></div><span class="task-count" id="taskCount">0 tasks</span></div>
+          <form id="taskForm" class="task-form"><input id="taskInput" placeholder="Add an assignment or study task…" maxlength="90" required><input id="taskDate" type="date" aria-label="Task due date"><button type="submit">＋ Add</button></form>
+          <div id="taskList" class="task-list"><div class="empty-tasks">No tasks yet. Add a reminder to stay organized.</div></div>
+        </div>
+      </div>
+      <div class="tip-strip"><span>✦</span><div><b>Small tip</b><p id="smartTip">Use your free periods for a short review session. Consistent revision makes studio and theory classes easier to manage.</p></div></div>
+    </section>
+
+    <section class="view" id="view-weekly">
+      <div class="view-title-row"><div><div class="eyebrow">SUNDAY — THURSDAY</div><h2>Weekly calendar</h2><p>All 13 classes arranged across the exact 11 timetable slots.</p></div><div class="view-actions"><button class="btn-outline" id="todayFocus">Today</button><button class="btn-outline" id="printCalendar">⎙ Print calendar</button></div></div>
+      <div class="calendar-toolbar"><div class="calendar-legend" id="legend"></div><div class="calendar-hint"><span class="hint-dot"></span> Select a class block to edit</div></div>
+      <div class="schedule-wrap"><div class="schedule" id="schedule"></div></div>
+      <div class="calendar-foot"><span>ⓘ</span> Consecutive time slots are merged into one class block. Empty cells represent free periods.</div>
+    </section>
+
+    <section class="view" id="view-details">
+      <div class="view-title-row"><div><div class="eyebrow">COMPLETE CLASS REGISTER</div><h2>Class details</h2><p>Search, filter, edit and export all class entries.</p></div><button class="btn-outline" id="exportCsv">↓ Export CSV</button></div>
+      <div class="table-tools"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search course, teacher, room…" type="search"></label><select id="dayFilter"><option value="">All days</option><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option></select><select id="subjectFilter"><option value="">All subjects</option></select><button class="btn-outline compact" id="resetFilters">Reset</button></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Day</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Course Code</th><th>Course / Subject</th><th>Room</th><th>Teacher(s)</th><th>Actions</th></tr></thead><tbody id="detailsBody"></tbody></table></div>
+      <div class="table-footer"><span id="resultCount">Showing 13 of 13 classes</span><button class="text-link" id="restoreData">Restore original timetable</button></div>
+    </section>
+
+    <section class="view" id="view-subjects">
+      <div class="view-title-row"><div><div class="eyebrow">COURSE REFERENCE</div><h2>Subjects &amp; teachers</h2><p>Eight unique subjects with their supplied locations and instructor information.</p></div><button class="btn-outline" id="exportSubjects">↓ Export CSV</button></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+      <div class="table-wrap subject-table-wrap"><table class="data-table subject-table"><thead><tr><th>Course Code</th><th>Subject</th><th>Room / Location</th><th>Teacher(s)</th></tr></thead><tbody id="subjectsBody"></tbody></table></div>
+    </section>
+    <footer class="footer"><b>AUST</b> · DEPARTMENT OF ARCHITECTURE <span>SPRING 2026 · SECTION B</span><span>LOCAL TIMEZONE: ASIA/DHAKA</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><form class="modal" id="classForm">
+  <div class="modal-head"><div><div class="eyebrow">ROUTINE EDITOR</div><h2 id="modalTitle">Add class entry</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+  <input type="hidden" id="entryId">
+  <div class="form-grid">
+    <label>Day<select id="fDay" required><option>Sunday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option></select></label>
+    <label>Course code<input id="fCode" required placeholder="ARC 1701"></label>
+    <label class="wide">Course / Subject<input id="fSubject" required placeholder="Subject name"></label>
+    <label>Start time<input id="fStart" type="time" required></label><label>End time<input id="fEnd" type="time" required></label>
+    <label>Duration<input id="fDuration" readonly></label><label>Room<input id="fRoom" required placeholder="Room / location"></label>
+    <label class="wide">Teacher(s)<textarea id="fTeachers" rows="3" placeholder="Separate multiple teachers with semicolons"></textarea></label>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn-primary">Save entry</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
